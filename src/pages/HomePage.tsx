@@ -1,7 +1,13 @@
+import MainLayout from "../layouts/MainLayout";
+import Header from "../components/common/Header";
+import SearchBar from "../components/common/SearchBar";
+
 export default function HomePage() {
   return (
-    <div className="p-4">
-      Home Page
-    </div>
+    <MainLayout>
+      <Header />
+      <SearchBar />
+      
+    </MainLayout>
   );
 }

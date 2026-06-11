@@ -1,7 +1,11 @@
+import MainLayout from "../layouts/MainLayout";
+
 export default function OrdersPage() {
   return (
-    <div className="p-4">
-      Orders Page
-    </div>
+    <MainLayout>
+      <div className="p-4">
+        Orders Page
+      </div>
+    </MainLayout>
   );
 }
