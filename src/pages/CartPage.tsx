@@ -53,8 +53,12 @@ export default function CartPage() {
                   "
                 >
                   <img
-                    src={item.image}
-                    alt={item.name}
+                    src={
+                      item.image.startsWith("/images/")
+                        ? `${import.meta.env.BASE_URL}${item.image.slice(1)}`
+                        : item.image
+                   }
+                   alt={item.name}
                     className="
                       w-20
                       h-20
