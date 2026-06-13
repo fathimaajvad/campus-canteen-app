@@ -1,5 +1,5 @@
 import { useSearchParams } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import MainLayout from "../layouts/MainLayout";
 
@@ -16,6 +16,9 @@ export default function MenuPage() {
   const [searchParams] =
     useSearchParams();
 
+  const [search, setSearch] =
+    useState("");
+
   const initialCategory =
     searchParams.get("category") ||
     "Meals";
@@ -23,33 +26,133 @@ export default function MenuPage() {
   const [selectedCategory, setSelectedCategory] =
     useState(initialCategory);
 
+  const hasResults = foodItems.some(
+    (food) =>
+      food.name
+        .toLowerCase()
+        .includes(
+          search.toLowerCase()
+        )
+  );
+
+  // Auto-scroll when coming from Home page
+
+  useEffect(() => {
+    if (search.trim() !== "") return;
+
+    const timer = setTimeout(() => {
+      const section =
+        document.getElementById(
+          selectedCategory
+        );
+
+      if (section) {
+        section.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [selectedCategory, search]);
+
+  // Active category highlight while scrolling
+
+  useEffect(() => {
+    if (search.trim() !== "") return;
+
+    const handleScroll = () => {
+      categories.forEach(
+        (category) => {
+          const section =
+            document.getElementById(
+              category
+            );
+
+          if (!section) return;
+
+          const rect =
+            section.getBoundingClientRect();
+
+          if (
+            rect.top <= 200 &&
+            rect.bottom >= 200
+          ) {
+            setSelectedCategory(
+              category
+            );
+          }
+        }
+      );
+    };
+
+    window.addEventListener(
+      "scroll",
+      handleScroll
+    );
+
+    return () =>
+      window.removeEventListener(
+        "scroll",
+        handleScroll
+      );
+  }, [search]);
+
   return (
     <MainLayout>
       <Header />
 
-      <SearchBar />
-
-      <MenuCategories
-        selected={selectedCategory}
-        onSelect={setSelectedCategory}
+      <SearchBar
+        value={search}
+        onChange={setSearch}
       />
 
-      <div className="mt-4">
-        {categories.map((category) => {
-          const foods =
-            foodItems.filter(
-              (food) =>
-                food.category === category
-            );
+      {search.trim() === "" && (
+        <MenuCategories
+          selected={selectedCategory}
+          onSelect={setSelectedCategory}
+        />
+      )}
 
-          return (
-            <CategorySection
-              key={category}
-              title={category}
-              foods={foods}
-            />
-          );
-        })}
+      <div className="mt-4">
+        {!hasResults &&
+        search.trim() !== "" ? (
+          <div className="text-center py-10">
+            <h2 className="text-lg font-semibold">
+              No items found
+            </h2>
+
+            <p className="text-gray-500 mt-2">
+              Try searching for another item
+            </p>
+          </div>
+        ) : (
+          categories.map((category) => {
+            const foods =
+              foodItems.filter(
+                (food) =>
+                  food.category ===
+                    category &&
+                  food.name
+                    .toLowerCase()
+                    .includes(
+                      search.toLowerCase()
+                    )
+              );
+
+            if (foods.length === 0)
+              return null;
+
+            return (
+              <CategorySection
+                key={category}
+                title={category}
+                foods={foods}
+              />
+            );
+          })
+        )}
       </div>
     </MainLayout>
   );

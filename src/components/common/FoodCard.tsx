@@ -1,14 +1,29 @@
+import { useCartStore } from "../../store/cartStore";
+
 interface Props {
+  id: string;
   name: string;
   price: number;
   image: string;
 }
 
 export default function FoodCard({
+  id,
   name,
   price,
   image,
 }: Props) {
+  const {
+    items,
+    addItem,
+    increaseQuantity,
+    decreaseQuantity,
+  } = useCartStore();
+
+  const cartItem = items.find(
+    (item) => item.id === id
+  );
+
   return (
     <div
       className="
@@ -66,18 +81,70 @@ export default function FoodCard({
             ₹{price}
           </span>
 
-          <button
-            className="
-              w-8
-              h-8
-              rounded-full
-              bg-orange-500
-              text-white
-              font-bold
-            "
-          >
-            +
-          </button>
+          {cartItem ? (
+            <div
+              className="
+                flex
+                items-center
+                gap-2
+              "
+            >
+              <button
+                onClick={() =>
+                  decreaseQuantity(id)
+                }
+                className="
+                  w-7
+                  h-7
+                  rounded-full
+                  bg-orange-500
+                  text-white
+                "
+              >
+                -
+              </button>
+
+              <span className="text-sm font-medium">
+                {cartItem.quantity}
+              </span>
+
+              <button
+                onClick={() =>
+                  increaseQuantity(id)
+                }
+                className="
+                  w-7
+                  h-7
+                  rounded-full
+                  bg-orange-500
+                  text-white
+                "
+              >
+                +
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() =>
+                addItem({
+                  id,
+                  name,
+                  price,
+                  image,
+                })
+              }
+              className="
+                w-8
+                h-8
+                rounded-full
+                bg-orange-500
+                text-white
+                font-bold
+              "
+            >
+              +
+            </button>
+          )}
         </div>
       </div>
     </div>

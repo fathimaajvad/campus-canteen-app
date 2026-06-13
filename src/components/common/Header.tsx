@@ -1,8 +1,6 @@
-import { ShoppingCart } from "lucide-react";
-
 export default function Header() {
   return (
-    <header className="flex items-center justify-between p-4 bg-white">
+    <header className="flex items-center justify-between p-4">
       <div>
         <h1 className="text-xl font-bold text-orange-500">
           Campus Bites
@@ -12,10 +10,6 @@ export default function Header() {
           Smart Canteen Ordering
         </p>
       </div>
-
-      <button>
-        <ShoppingCart size={24} />
-      </button>
     </header>
   );
 }

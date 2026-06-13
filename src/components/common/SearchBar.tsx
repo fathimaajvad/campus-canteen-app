@@ -1,17 +1,34 @@
-import { Search } from "lucide-react";
+interface SearchBarProps {
+  value?: string;
+  onChange?: (value: string) => void;
+  onFocus?: () => void;
+}
 
-export default function SearchBar() {
+export default function SearchBar({
+  value = "",
+  onChange,
+  onFocus,
+}: SearchBarProps) {
   return (
     <div className="px-4">
-      <div className="flex items-center gap-2 bg-white rounded-xl px-4 py-3 shadow-sm">
-        <Search size={18} />
-
-        <input
-          type="text"
-          placeholder="Search food items..."
-          className="w-full outline-none"
-        />
-      </div>
+      <input
+        type="text"
+        placeholder="Search food items..."
+        value={value}
+        onChange={(e) =>
+          onChange?.(e.target.value)
+        }
+        onFocus={onFocus}
+        className="
+          w-full
+          bg-white
+          rounded-2xl
+          px-4
+          py-3
+          shadow-sm
+          outline-none
+        "
+      />
     </div>
   );
 }

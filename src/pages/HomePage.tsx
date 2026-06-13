@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router-dom";
+
 import MainLayout from "../layouts/MainLayout";
 
 import Header from "../components/common/Header";
@@ -9,11 +11,15 @@ import MostOrderedSection from "../components/home/MostOrderedSection";
 import RecommendedSection from "../components/home/RecommendedSection";
 
 export default function HomePage() {
+  const navigate = useNavigate();
+
   return (
     <MainLayout>
       <Header />
 
-      <SearchBar />
+      <SearchBar
+        onFocus={() => navigate("/menu")}
+      />
 
       <SpecialBanner />
 

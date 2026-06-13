@@ -3,6 +3,12 @@ export interface FoodItem {
   name: string;
   price: number;
   image: string;
+
   category: string;
-  featured?: boolean;
+
+  ordersToday: number;
+  recommended: boolean;
+
+  requiresPreparation: boolean;
+  prepTime: number;
 }
