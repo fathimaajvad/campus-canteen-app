@@ -42,14 +42,18 @@ export default function FoodCard({
       "
     >
       <img
-        src={image}
-        alt={name}
-        className="
-          w-full
-          h-36
-          object-contain
-          bg-white
-          p-2
+        src={
+          image.startsWith("/images/")
+            ? `${import.meta.env.BASE_URL}${image.slice(1)}`
+            : image
+       }
+       alt={name}
+       className="
+         w-full
+         h-36
+         object-contain
+         bg-white
+         p-2
         "
       />
 
