@@ -7,7 +7,7 @@ import App from "./App";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/campus-canteen-app">
       <App />
     </BrowserRouter>
   </StrictMode>
