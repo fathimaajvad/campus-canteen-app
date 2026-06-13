@@ -1,7 +1,9 @@
 export const categories = [
-  "Snacks",
   "Meals",
-  "Drinks",
-  "Desserts",
-  "Combos",
+  "Snacks",
+  "Curries",
+  "Juices",
+  "Milkshakes",
+  "Hot Beverages",
+  "Cold Beverages",
 ];

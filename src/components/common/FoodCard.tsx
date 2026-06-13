@@ -10,33 +10,75 @@ export default function FoodCard({
   image,
 }: Props) {
   return (
-    <div className="bg-white rounded-2xl p-3 shadow-sm">
+    <div
+      className="
+        w-40
+        flex-shrink-0
+
+        bg-white
+        rounded-2xl
+        overflow-hidden
+
+        shadow-sm
+        hover:shadow-md
+
+        transition-all
+        duration-200
+      "
+    >
       <img
         src={image}
         alt={name}
-        className="w-full h-24 object-cover rounded-xl"
+        className="
+          w-full
+          h-36
+          object-contain
+          bg-white
+          p-2
+        "
       />
 
-      <h3 className="font-medium mt-2 text-sm">
-        {name}
-      </h3>
-
-      <div className="flex items-center justify-between mt-2">
-        <span className="font-semibold">
-          ₹{price}
-        </span>
-
-        <button
+      <div className="px-3 pb-3">
+        <h3
           className="
-            bg-orange-500
-            text-white
-            w-8
-            h-8
-            rounded-full
+            text-sm
+            font-medium
+            truncate
           "
         >
-          +
-        </button>
+          {name}
+        </h3>
+
+        <div
+          className="
+            flex
+            items-center
+            justify-between
+            mt-3
+          "
+        >
+          <span
+            className="
+              font-bold
+              text-sm
+            "
+          >
+            ₹{price}
+          </span>
+
+          <button
+            className="
+              w-8
+              h-8
+              rounded-full
+              bg-orange-500
+              text-white
+              font-bold
+            "
+          >
+            +
+          </button>
+        </div>
       </div>
     </div>
   );

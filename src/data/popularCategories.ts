@@ -1,6 +1,6 @@
 export const popularCategories = [
-  "Snacks",
   "Meals",
-  "Drinks",
-  "Combos",
+  "Snacks",
+  "Juices",
+  "Hot Beverages",
 ];
